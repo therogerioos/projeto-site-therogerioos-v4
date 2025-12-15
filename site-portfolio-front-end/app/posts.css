@@ -1,0 +1,263 @@
+
+
+
+
+.post-container hr {
+  margin-bottom: 1rem;
+}
+
+.post-container h1 {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.post-container h2 {
+  font-size: 1.875rem; /* 30px */
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.post-container h3 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.post-container h4 {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 500;
+}
+
+.post-container h5 {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 500;
+}
+
+.post-container h6 {
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+}
+
+.post-container p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #e6e6e6;
+  text-indent: 1.5rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.post-container p code {
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* UL padrão com disc */
+.post-container ul {
+  list-style-type: disc;
+  font-size: 20px;
+  padding-left: 3.5rem;   /* recuo */
+  margin-left: 0;         /* mantém alinhado */
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* OL padrão com números */
+.post-container ol {
+  list-style-type: decimal;
+  font-size: 20px;
+  padding-left: 3.5rem;   /* recuo */
+  margin-left: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Texto dos itens */
+.post-container li {
+  margin-bottom: 0.25rem;
+}
+
+.post-container img {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.post-container blockquote {
+    background-color: #5a5858;
+    width: 100%;
+    padding: 1rem;
+    font-weight: 500;
+    margin-top: 2rem;
+    margin-bottom: 15px;
+    border-left: 10px solid #b2b4b6;
+    display: flex;
+    color: #e3e6e7;
+    border-radius: 5px;
+}
+
+.post-container .blockquote-site{
+    display: flex;
+    justify-items: center;
+    align-items: center;
+}
+
+.post-container .blockquote-icon {
+    margin-right: 1rem;
+}
+
+
+/* TABELAS DENTRO DO POST */
+.post-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  background: #0c1a26;      /* fundo discreto */
+  border-radius: 8px;
+  overflow: hidden;          /* mantém bordas arredondadas */
+}
+
+/* Cabeçalho */
+.post-container th {
+  background: #181c23;
+  color: #fff;
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid #0c1a26;
+}
+
+/* Células */
+.post-container td {
+  padding: 12px 16px;
+  color: #e2eaff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #223147;
+}
+
+/* Zebra striping */
+.post-container tr:nth-child(even) td {
+  background: #223147;
+}
+
+/* Última linha sem borda */
+.post-container tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover (opcional, profissional) */
+.post-container tr:hover td {
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.15s ease-in-out;
+}
+
+/* Células com conteúdo grande quebram linha */
+.post-container td,
+.post-container th {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.post-container details {
+  background: #181c23;
+  border: 1px solid #181c23;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 1s ease;
+  overflow: hidden; /* IMPORTANTE */
+}
+
+/* SUMÁRIO */
+.post-container summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  list-style: none;
+  position: relative;
+  padding-left: 22px;
+  user-select: none;
+}
+
+/* Remove a seta padrão */
+.post-container summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Seta customizada */
+.post-container summary::before {
+  content: "▸";
+  position: absolute;
+  left: -10px;
+  top: -9px;
+  font-size: 2rem;
+  transition: transform 0.5s ease;
+}
+
+/* Gira quando abre */
+.post-container details[open] summary::before {
+  transform: rotate(90deg);
+  
+}
+
+/* Conteúdo animado */
+.post-container details > div {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: 
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 1s ease;
+}
+
+/* Quando aberto */
+.post-container details[open] > div {
+  max-height: 500px;   /* valor alto suficiente */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+@media (max-width: 767px) {
+  /* estilos para telas menores que 768px */
+  .post-container h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .post-container h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .post-container h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .post-container strong {
+    font-size: 18px;
+  }
+
+  .post-container ul, .post-container ol {
+    padding-left: 1.5rem;
+  }
+
+  .post-container p {
+    text-indent: 0.5rem;
+  }
+
+
+}

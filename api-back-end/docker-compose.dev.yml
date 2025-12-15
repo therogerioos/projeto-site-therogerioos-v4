@@ -1,0 +1,52 @@
+services:
+  api:
+    build:
+      context: ./api/api-posts-therogerioos
+    container_name: therogerioos_api
+    restart: unless-stopped
+    volumes:
+      - ./api/api-posts-therogerioos:/app
+      - ./api/api-posts-therogerioos/public/uploads:/app/public/uploads
+    ports:
+      - "4000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGO_URL=mongodb://root:password@mongo:27017/app?authSource=admin
+      - REDIS_HOST=redis
+      - UPLOAD_DIR=/app/public/uploads
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - therogerioosnet
+
+  mongo:
+    image: mongo:7
+    container_name: therogerioos_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - therogerioosnet
+
+  redis:
+    image: redis:7
+    container_name: therogerioos_redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1"]
+    ports:
+      - "6379:6379"
+    networks:
+      - therogerioosnet
+
+volumes:
+  mongo-data:
+
+networks:
+  therogerioosnet:
+    driver: bridge
